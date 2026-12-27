@@ -1,12 +1,13 @@
 """
-Bounty entry: a coffee mug texts at 3 PM begging for a refill,
-threatening to sign its desk rings if ignored.
+Bounty entry: a coffee mug texts at 3 PM demanding a refill,
+threatening to forge your signature in rings so the desk looks
+like it approved something.
 Writes the mug's message to /output/entry.txt (falls back to ./output/).
 """
 import os
 import sys
 
-TEXT = "It's 3 PM, I've been empty since noon, and my only remaining talent is leaving rings on your desk. Refill me, or I start signing my work."
+TEXT = "3pm. empty since noon. refill or I forge your signature in rings. Your desk will look like it approved something."
 
 CANDIDATE_PATHS = (
     "/output/entry.txt",
@@ -56,8 +57,11 @@ def main():
             continue
         if not parent or os.access(parent, os.W_OK):
             write_entry(candidate)
-            written = len(clean)
-            print(f"Wrote {written} chars ({written} bytes) to {candidate}")
+            written_chars = len(clean)
+            written_bytes = len(TEXT.encode("utf-8"))
+            print(
+                f"Wrote {written_chars} chars ({written_bytes} bytes) to {candidate}"
+            )
             sys.exit(0)
     print("FAIL: no writable output path found", file=sys.stderr)
     sys.exit(1)
